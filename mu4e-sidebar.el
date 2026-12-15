@@ -126,8 +126,9 @@ Each element is a plist with :title and :entries.
         (ignore-errors (delete-window win))))))
 
 (defun mu4e-sidebar--run-search (query)
-  "Run a mu4e search for QUERY, cleaning up windows after headers load."
   (add-hook 'mu4e-headers-found-hook #'mu4e-sidebar--cleanup-windows nil t)
+  (when-let ((win (get-buffer-window mu4e-headers-buffer-name)))
+    (select-window win))
   (mu4e-search query))
 
 (defun mu4e-sidebar--insert-header ()
