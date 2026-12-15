@@ -8,6 +8,10 @@
 
 ;;; Code:
 
+;; require evil for byte-compile
+(eval-when-compile
+  (require 'evil-maps))
+
 ;;; ============================================================
 ;;; Configuration
 ;;; ============================================================
@@ -265,10 +269,11 @@ Each element is a plist with :title and :entries.
   (jit-lock-mode -1))
 
 (when (featurep 'evil) ;; evil overrides
-  (evil-define-key 'normal mu4e-sidebar-mode-map
-    (kbd "f") #'mu4e-sidebar-toggle-section
-    (kbd "J") #'mu4e-sidebar-next-section
-    (kbd "K") #'mu4e-sidebar-prev-section))
+  (with-eval-after-load 'evil
+    (evil-define-key 'normal mu4e-sidebar-mode-map
+      (kbd "f") #'mu4e-sidebar-toggle-section
+      (kbd "J") #'mu4e-sidebar-next-section
+      (kbd "K") #'mu4e-sidebar-prev-section)))
 
 (defun mu4e-sidebar-render ()
   "Render (or re-render) the mu4e sidebar buffer."
